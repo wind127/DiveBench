@@ -1,0 +1,154 @@
+{
+  "protocol": "divebench/1.0",
+  "seeds": [
+    8985,
+    4930,
+    2316,
+    7288,
+    7471,
+    1548,
+    9510,
+    9387,
+    5455,
+    2652,
+    7166,
+    830
+  ],
+  "points": [
+    {
+      "model": {
+        "key": "owl",
+        "name": "GUI-Owl 1.5 2B"
+      },
+      "conditions": [
+        {
+          "name": "GUI-Owl 1.5 2B full",
+          "masked": false,
+          "count": 12,
+          "completed": 4,
+          "opened": 5,
+          "clicks": 155,
+          "header": 22,
+          "firstHeader": 1,
+          "errors": 0
+        },
+        {
+          "name": "GUI-Owl 1.5 2B masked",
+          "masked": true,
+          "count": 12,
+          "completed": 12,
+          "opened": 12,
+          "clicks": 36,
+          "header": 0,
+          "firstHeader": 0,
+          "errors": 0
+        }
+      ],
+      "completion": {
+        "difference": 0.666667,
+        "ci95": [
+          0.417,
+          0.917
+        ]
+      },
+      "opening": {
+        "difference": 0.583333,
+        "ci95": [
+          0.333,
+          0.833
+        ]
+      },
+      "sha256": "07cf6a0d507caff8e7996c636e51a593369ac62b9091dc23d9822f3dd2f1bcca"
+    },
+    {
+      "model": {
+        "key": "venus",
+        "name": "UI-Venus 1.5 2B"
+      },
+      "conditions": [
+        {
+          "name": "UI-Venus 1.5 2B full",
+          "masked": false,
+          "count": 12,
+          "completed": 0,
+          "opened": 4,
+          "clicks": 114,
+          "header": 101,
+          "firstHeader": 11,
+          "errors": 0
+        },
+        {
+          "name": "UI-Venus 1.5 2B masked",
+          "masked": true,
+          "count": 12,
+          "completed": 3,
+          "opened": 12,
+          "clicks": 41,
+          "header": 0,
+          "firstHeader": 0,
+          "errors": 0
+        }
+      ],
+      "completion": {
+        "difference": 0.25,
+        "ci95": [
+          0,
+          0.5
+        ]
+      },
+      "opening": {
+        "difference": 0.666667,
+        "ci95": [
+          0.417,
+          0.917
+        ]
+      },
+      "sha256": "9df9f02b8cb9ae7642db5f3330e84b77dad61134004310bdf740f838010e307d"
+    },
+    {
+      "model": {
+        "key": "qwen",
+        "name": "Qwen3-VL 2B"
+      },
+      "conditions": [
+        {
+          "name": "Qwen3-VL 2B full",
+          "masked": false,
+          "count": 12,
+          "completed": 1,
+          "opened": 2,
+          "clicks": 218,
+          "header": 175,
+          "firstHeader": 10,
+          "errors": 0
+        },
+        {
+          "name": "Qwen3-VL 2B masked",
+          "masked": true,
+          "count": 12,
+          "completed": 4,
+          "opened": 12,
+          "clicks": 71,
+          "header": 0,
+          "firstHeader": 0,
+          "errors": 0
+        }
+      ],
+      "completion": {
+        "difference": 0.25,
+        "ci95": [
+          -0.083,
+          0.583
+        ]
+      },
+      "opening": {
+        "difference": 0.833333,
+        "ci95": [
+          0.583,
+          1
+        ]
+      },
+      "sha256": "bc12b40649f42d8300e0dc291b9b447f46e9256c7c87917d51eb84c1926c9678"
+    }
+  ]
+}

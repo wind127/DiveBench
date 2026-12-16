@@ -1,0 +1,153 @@
+{
+  "protocol": "divebench/1.0",
+  "seeds": [
+    396,
+    817,
+    3756,
+    5626,
+    3259,
+    9638
+  ],
+  "points": [
+    {
+      "offset": 40,
+      "readers": [
+        {
+          "name": "First frame",
+          "count": 6,
+          "current": 0,
+          "previous": 6,
+          "other": 0,
+          "missing": 0,
+          "inFlight": 6,
+          "answered": 6,
+          "atP50": 48,
+          "responseP50": 607
+        },
+        {
+          "name": "Latest frame",
+          "count": 6,
+          "current": 6,
+          "previous": 0,
+          "other": 0,
+          "missing": 0,
+          "inFlight": 6,
+          "answered": 6,
+          "atP50": 48,
+          "responseP50": 252
+        }
+      ],
+      "difference": 1,
+      "ci95": [
+        1,
+        1
+      ],
+      "sha256": "7e81c32241d5637432d5b5a79b1c0d5c8690d7a4c3b9f460f0632ada4bb7272b"
+    },
+    {
+      "offset": 120,
+      "readers": [
+        {
+          "name": "First frame",
+          "count": 6,
+          "current": 0,
+          "previous": 6,
+          "other": 0,
+          "missing": 0,
+          "inFlight": 6,
+          "answered": 6,
+          "atP50": 124.5,
+          "responseP50": 521
+        },
+        {
+          "name": "Latest frame",
+          "count": 6,
+          "current": 6,
+          "previous": 0,
+          "other": 0,
+          "missing": 0,
+          "inFlight": 6,
+          "answered": 6,
+          "atP50": 126,
+          "responseP50": 174.5
+        }
+      ],
+      "difference": 1,
+      "ci95": [
+        1,
+        1
+      ],
+      "sha256": "3df217ff29f47c5625cc7a7af9dc850cb404a0ef3331ae6b6519d8b6ff906f4f"
+    },
+    {
+      "offset": 200,
+      "readers": [
+        {
+          "name": "First frame",
+          "count": 6,
+          "current": 0,
+          "previous": 6,
+          "other": 0,
+          "missing": 0,
+          "inFlight": 6,
+          "answered": 6,
+          "atP50": 206.5,
+          "responseP50": 440.5
+        },
+        {
+          "name": "Latest frame",
+          "count": 6,
+          "current": 0,
+          "previous": 6,
+          "other": 0,
+          "missing": 0,
+          "inFlight": 6,
+          "answered": 6,
+          "atP50": 206,
+          "responseP50": 440
+        }
+      ],
+      "difference": 0,
+      "ci95": [
+        0,
+        0
+      ],
+      "sha256": "a194d380871155be5a264a2b9db015870e2af278568a7f6326e9806bae6a4c14"
+    },
+    {
+      "offset": 280,
+      "readers": [
+        {
+          "name": "First frame",
+          "count": 6,
+          "current": 2,
+          "previous": 4,
+          "other": 0,
+          "missing": 0,
+          "inFlight": 4,
+          "answered": 6,
+          "atP50": 290,
+          "responseP50": 342.5
+        },
+        {
+          "name": "Latest frame",
+          "count": 6,
+          "current": 0,
+          "previous": 6,
+          "other": 0,
+          "missing": 0,
+          "inFlight": 6,
+          "answered": 6,
+          "atP50": 298.5,
+          "responseP50": 345.5
+        }
+      ],
+      "difference": -0.333333,
+      "ci95": [
+        -0.667,
+        0
+      ],
+      "sha256": "2812077b2acd71fb8725b9095a8d6d0bd324cd96960b4103d465892dd00e4fab"
+    }
+  ]
+}

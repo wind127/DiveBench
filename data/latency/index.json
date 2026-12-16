@@ -1,0 +1,522 @@
+{
+  "protocol": "divebench/1.0",
+  "seeds": [
+    396,
+    817,
+    3756,
+    5626,
+    3259,
+    9638,
+    2204,
+    8118,
+    4088,
+    4705,
+    6400,
+    2153,
+    5914,
+    1753,
+    5761,
+    1365,
+    2420,
+    6143,
+    8359,
+    9906
+  ],
+  "points": [
+    {
+      "delayMs": 0,
+      "policies": [
+        {
+          "name": "Vector",
+          "completed": 20,
+          "correct": 100,
+          "count": 20,
+          "attempts": 100,
+          "completion": 1,
+          "accuracy": 1,
+          "responseP50": 0,
+          "targets": 100,
+          "hitRate": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Pixel",
+          "completed": 20,
+          "correct": 100,
+          "count": 20,
+          "attempts": 100,
+          "completion": 1,
+          "accuracy": 1,
+          "responseP50": 0,
+          "targets": 100,
+          "hitRate": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      ],
+      "paired": {
+        "difference": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "sha256": "50a6275fe4444bc308dba6ea6660a2294a28d799ed14f008573589359fd1569e"
+    },
+    {
+      "delayMs": 80,
+      "policies": [
+        {
+          "name": "Vector",
+          "completed": 20,
+          "correct": 100,
+          "count": 20,
+          "attempts": 100,
+          "completion": 1,
+          "accuracy": 1,
+          "responseP50": 160,
+          "targets": 100,
+          "hitRate": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Pixel",
+          "completed": 20,
+          "correct": 100,
+          "count": 20,
+          "attempts": 100,
+          "completion": 1,
+          "accuracy": 1,
+          "responseP50": 80,
+          "targets": 100,
+          "hitRate": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        }
+      ],
+      "paired": {
+        "difference": 0,
+        "ci95": [
+          0,
+          0
+        ]
+      },
+      "sha256": "f30ec2c0c1ff80f41076e96e998b775c130ae8bb2cd4f5f46ff45477171cd65d"
+    },
+    {
+      "delayMs": 120,
+      "policies": [
+        {
+          "name": "Vector",
+          "completed": 20,
+          "correct": 100,
+          "count": 20,
+          "attempts": 100,
+          "completion": 1,
+          "accuracy": 1,
+          "responseP50": 200,
+          "targets": 100,
+          "hitRate": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Pixel",
+          "completed": 17,
+          "correct": 97,
+          "count": 20,
+          "attempts": 290,
+          "completion": 0.85,
+          "accuracy": 0.334483,
+          "responseP50": 120,
+          "targets": 100,
+          "hitRate": 0.97,
+          "ci95": [
+            0.94,
+            1
+          ]
+        }
+      ],
+      "paired": {
+        "difference": 0.03,
+        "ci95": [
+          0,
+          0.06
+        ]
+      },
+      "sha256": "3a0b46badafc5fd5c1407352709c8a705f78b2d8e82c9a76bad16b03de46ab0d"
+    },
+    {
+      "delayMs": 160,
+      "policies": [
+        {
+          "name": "Vector",
+          "completed": 20,
+          "correct": 100,
+          "count": 20,
+          "attempts": 100,
+          "completion": 1,
+          "accuracy": 1,
+          "responseP50": 240,
+          "targets": 100,
+          "hitRate": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Pixel",
+          "completed": 5,
+          "correct": 78,
+          "count": 20,
+          "attempts": 562,
+          "completion": 0.25,
+          "accuracy": 0.13879,
+          "responseP50": 200,
+          "targets": 100,
+          "hitRate": 0.78,
+          "ci95": [
+            0.71,
+            0.85
+          ]
+        }
+      ],
+      "paired": {
+        "difference": 0.22,
+        "ci95": [
+          0.15,
+          0.29
+        ]
+      },
+      "sha256": "465ee643a41bacb06a969dcf2f71f4ee9028581d3be523b4801adf54b16a0973"
+    },
+    {
+      "delayMs": 200,
+      "policies": [
+        {
+          "name": "Vector",
+          "completed": 20,
+          "correct": 100,
+          "count": 20,
+          "attempts": 100,
+          "completion": 1,
+          "accuracy": 1,
+          "responseP50": 280,
+          "targets": 100,
+          "hitRate": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Pixel",
+          "completed": 3,
+          "correct": 65,
+          "count": 20,
+          "attempts": 604,
+          "completion": 0.15,
+          "accuracy": 0.107616,
+          "responseP50": 600,
+          "targets": 100,
+          "hitRate": 0.65,
+          "ci95": [
+            0.56,
+            0.75
+          ]
+        }
+      ],
+      "paired": {
+        "difference": 0.35,
+        "ci95": [
+          0.25,
+          0.44
+        ]
+      },
+      "sha256": "5d52573c4d92acf4914a4a00be0e98aa417f4c46f182f34de5d7c7b5c8c3adbe"
+    },
+    {
+      "delayMs": 240,
+      "policies": [
+        {
+          "name": "Vector",
+          "completed": 20,
+          "correct": 100,
+          "count": 20,
+          "attempts": 102,
+          "completion": 1,
+          "accuracy": 0.980392,
+          "responseP50": 320,
+          "targets": 100,
+          "hitRate": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Pixel",
+          "completed": 1,
+          "correct": 48,
+          "count": 20,
+          "attempts": 665,
+          "completion": 0.05,
+          "accuracy": 0.07218,
+          "responseP50": 900,
+          "targets": 100,
+          "hitRate": 0.48,
+          "ci95": [
+            0.37,
+            0.59
+          ]
+        }
+      ],
+      "paired": {
+        "difference": 0.52,
+        "ci95": [
+          0.41,
+          0.63
+        ]
+      },
+      "sha256": "42db10a7e59e1659fcc29d46660720ecf4e3f958f37211a252d9dbcf010f65d0"
+    },
+    {
+      "delayMs": 320,
+      "policies": [
+        {
+          "name": "Vector",
+          "completed": 20,
+          "correct": 100,
+          "count": 20,
+          "attempts": 104,
+          "completion": 1,
+          "accuracy": 0.961538,
+          "responseP50": 400,
+          "targets": 100,
+          "hitRate": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Pixel",
+          "completed": 0,
+          "correct": 26,
+          "count": 20,
+          "attempts": 601,
+          "completion": 0,
+          "accuracy": 0.043261,
+          "responseP50": 1280,
+          "targets": 100,
+          "hitRate": 0.26,
+          "ci95": [
+            0.17,
+            0.36
+          ]
+        }
+      ],
+      "paired": {
+        "difference": 0.74,
+        "ci95": [
+          0.64,
+          0.83
+        ]
+      },
+      "sha256": "f2cf75229a071a95db857550104b9e624f868b313a1527539053721d20872f37"
+    },
+    {
+      "delayMs": 400,
+      "policies": [
+        {
+          "name": "Vector",
+          "completed": 20,
+          "correct": 100,
+          "count": 20,
+          "attempts": 112,
+          "completion": 1,
+          "accuracy": 0.892857,
+          "responseP50": 480,
+          "targets": 100,
+          "hitRate": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Pixel",
+          "completed": 0,
+          "correct": 14,
+          "count": 20,
+          "attempts": 504,
+          "completion": 0,
+          "accuracy": 0.027778,
+          "responseP50": 1300,
+          "targets": 100,
+          "hitRate": 0.14,
+          "ci95": [
+            0.07,
+            0.22
+          ]
+        }
+      ],
+      "paired": {
+        "difference": 0.86,
+        "ci95": [
+          0.78,
+          0.93
+        ]
+      },
+      "sha256": "ff24b5078718cc08e82276ff43063a799b7a225b8215c07b5e81e77add386e73"
+    },
+    {
+      "delayMs": 480,
+      "policies": [
+        {
+          "name": "Vector",
+          "completed": 20,
+          "correct": 100,
+          "count": 20,
+          "attempts": 116,
+          "completion": 1,
+          "accuracy": 0.862069,
+          "responseP50": 560,
+          "targets": 100,
+          "hitRate": 1,
+          "ci95": [
+            1,
+            1
+          ]
+        },
+        {
+          "name": "Pixel",
+          "completed": 0,
+          "correct": 7,
+          "count": 20,
+          "attempts": 430,
+          "completion": 0,
+          "accuracy": 0.016279,
+          "responseP50": 1440,
+          "targets": 100,
+          "hitRate": 0.07,
+          "ci95": [
+            0.02,
+            0.12
+          ]
+        }
+      ],
+      "paired": {
+        "difference": 0.93,
+        "ci95": [
+          0.88,
+          0.98
+        ]
+      },
+      "sha256": "3485a8d615f9f18fe1354514286ebda7845d4e219745b1baebf299fde765340e"
+    },
+    {
+      "delayMs": 600,
+      "policies": [
+        {
+          "name": "Vector",
+          "completed": 18,
+          "correct": 98,
+          "count": 20,
+          "attempts": 133,
+          "completion": 0.9,
+          "accuracy": 0.736842,
+          "responseP50": 680,
+          "targets": 100,
+          "hitRate": 0.98,
+          "ci95": [
+            0.95,
+            1
+          ]
+        },
+        {
+          "name": "Pixel",
+          "completed": 0,
+          "correct": 7,
+          "count": 20,
+          "attempts": 346,
+          "completion": 0,
+          "accuracy": 0.020231,
+          "responseP50": 1200,
+          "targets": 100,
+          "hitRate": 0.07,
+          "ci95": [
+            0.03,
+            0.11
+          ]
+        }
+      ],
+      "paired": {
+        "difference": 0.91,
+        "ci95": [
+          0.85,
+          0.96
+        ]
+      },
+      "sha256": "1112cc4b0c176b84b71aa43c41b6f6f7259391ac8e4795c19d23bca143e747f0"
+    },
+    {
+      "delayMs": 800,
+      "policies": [
+        {
+          "name": "Vector",
+          "completed": 4,
+          "correct": 64,
+          "count": 20,
+          "attempts": 159,
+          "completion": 0.2,
+          "accuracy": 0.402516,
+          "responseP50": 880,
+          "targets": 100,
+          "hitRate": 0.64,
+          "ci95": [
+            0.51,
+            0.76
+          ]
+        },
+        {
+          "name": "Pixel",
+          "completed": 0,
+          "correct": 7,
+          "count": 20,
+          "attempts": 253,
+          "completion": 0,
+          "accuracy": 0.027668,
+          "responseP50": 1400,
+          "targets": 100,
+          "hitRate": 0.07,
+          "ci95": [
+            0.02,
+            0.12
+          ]
+        }
+      ],
+      "paired": {
+        "difference": 0.57,
+        "ci95": [
+          0.45,
+          0.69
+        ]
+      },
+      "sha256": "8ba115c789a64f083c066d1124f7b725b162b4c10e6260b612371c9c4281d22c"
+    }
+  ]
+}

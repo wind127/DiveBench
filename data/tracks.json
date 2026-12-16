@@ -1,0 +1,27 @@
+[
+  {
+    "id": "realtime",
+    "file": "realtime.json",
+    "collected": "2026-12-16"
+  },
+  {
+    "id": "extended",
+    "file": "extended.json",
+    "collected": "2026-12-16"
+  },
+  {
+    "id": "json",
+    "file": "json.json",
+    "collected": "2026-12-16"
+  },
+  {
+    "id": "stream",
+    "file": "stream.json",
+    "collected": "2026-12-16"
+  },
+  {
+    "id": "reference",
+    "file": "reference.json",
+    "collected": "2026-12-16"
+  }
+]
