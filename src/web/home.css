@@ -574,6 +574,9 @@ html:lang(zh-CN) .home-main h2 {
   }
 }
 @media (max-width: 850px) {
+  .hero-demo:before {
+    inset: -8% -6px;
+  }
   .home-hero,
   .home-finding,
   .home-scenes,
@@ -826,9 +829,6 @@ html:lang(zh-CN) .home-main h2 {
   .desktop-start.link {
     font-size: 12px;
     gap: 6px;
-  }
-  .hero-demo:before {
-    inset: -8% -2.5%;
   }
   .scene-choice button {
     font-size: 11px;
