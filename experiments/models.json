@@ -1,0 +1,40 @@
+{
+  "runtime": {
+    "name": "llama.cpp",
+    "revision": "b13361",
+    "asset": "llama-b13361-bin-win-vulkan-x64.zip",
+    "sha256": "987b5fc2058fdbefac6cd17eeafb3cc64304ecb3a9a829ea9f1f3b88ed7467e4"
+  },
+  "models": [
+    {
+      "alias": "qwen",
+      "model": "Qwen/Qwen3-VL-2B-Instruct",
+      "conversion": "Qwen/Qwen3-VL-2B-Instruct-GGUF",
+      "revision": "52d6c8ffea26cc873ac5ad116f8631268d7eb503",
+      "weights": "Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+      "weightsSha256": "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae",
+      "projector": "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+      "projectorSha256": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"
+    },
+    {
+      "alias": "owl",
+      "model": "mPLUG/GUI-Owl-1.5-2B-Instruct",
+      "conversion": "mradermacher/GUI-Owl-1.5-2B-Instruct-GGUF",
+      "revision": "a0592aa615540e507a918bc6281fdbfc1b441361",
+      "weights": "GUI-Owl-1.5-2B-Instruct.Q4_K_M.gguf",
+      "weightsSha256": "5fd2c77781a14a91128928b5bd313252aab076b44682396af4bb2c99667f5ef5",
+      "projector": "GUI-Owl-1.5-2B-Instruct.mmproj-Q8_0.gguf",
+      "projectorSha256": "16748786911f630d0c14869ac28999f77715053a62b2a00d2327021bd6d2afb7"
+    },
+    {
+      "alias": "venus",
+      "model": "inclusionAI/UI-Venus-1.5-2B",
+      "conversion": "mradermacher/UI-Venus-1.5-2B-GGUF",
+      "revision": "bce3aba5c3c00c260c690092a0cbb60ab8a8df4c",
+      "weights": "UI-Venus-1.5-2B.Q4_K_M.gguf",
+      "weightsSha256": "2a149b156108ab40d57fd70180588dc9124d63371c4c3b8e89a58b4af693bcb6",
+      "projector": "UI-Venus-1.5-2B.mmproj-Q8_0.gguf",
+      "projectorSha256": "c266b29e6bcb099390175161d5fc4b83db3950a3bd62c0276ea384e316545aeb"
+    }
+  ]
+}

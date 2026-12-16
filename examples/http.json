@@ -1,0 +1,8 @@
+{
+  "remote": {
+    "kind": "http",
+    "name": "HTTP example",
+    "version": "1",
+    "endpoint": "http://127.0.0.1:17630/act"
+  }
+}

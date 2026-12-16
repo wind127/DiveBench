@@ -1,0 +1,45 @@
+{
+  "protocol": "divebench/1.0",
+  "sha256": "95ff25aa636e1aa5d3408add4de206e561384c7b975f97e5dfc2efbdb83a0f9d",
+  "agent": {
+    "name": "Playwright Vector single session",
+    "version": "self-reported",
+    "kind": "desktop"
+  },
+  "summary": {
+    "count": 36,
+    "completed": 36,
+    "completion": 1,
+    "score": 94.824,
+    "correct": 150,
+    "attempts": 157,
+    "accuracy": 0.955414,
+    "responseP50": 323.5,
+    "responseP95": 920.6,
+    "responded": 78,
+    "cueCount": 78,
+    "interruptP50": 276.5,
+    "interruptP95": 345.15,
+    "interrupted": 18,
+    "interruptionCount": 18,
+    "stale": 0,
+    "completionP50": 1760.5,
+    "actionsPerSecond": 1.211,
+    "decisionP50": null,
+    "decisionP95": null,
+    "returned": 0,
+    "callCount": 0,
+    "frameCount": 0,
+    "frameAgeP50": null,
+    "durationMs": 123869,
+    "cost": {
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usd": null
+    },
+    "reasons": {
+      "completed": 36
+    },
+    "usdPerSuccess": null
+  }
+}

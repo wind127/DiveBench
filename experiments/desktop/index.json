@@ -1,0 +1,44 @@
+{
+  "protocol": "divebench/1.0",
+  "sha256": "482e3e66f97e163fe5020122fffa29c95e973be38fd3acb22f0121482283b805",
+  "policies": [
+    {
+      "name": "Playwright Vector",
+      "score": 93.932,
+      "completed": 36,
+      "count": 36,
+      "targets": 30,
+      "hits": 30,
+      "attempts": 39,
+      "firstHits": 23,
+      "observed": 30,
+      "medianPx": 3.384
+    },
+    {
+      "name": "Playwright Pixel",
+      "score": 81.956,
+      "completed": 30,
+      "count": 36,
+      "targets": 30,
+      "hits": 13,
+      "attempts": 167,
+      "firstHits": 3,
+      "observed": 30,
+      "medianPx": 52.93
+    }
+  ],
+  "first": {
+    "difference": 0.667,
+    "ci95": [
+      0.533,
+      0.767
+    ]
+  },
+  "hits": {
+    "difference": 0.567,
+    "ci95": [
+      0.4,
+      0.733
+    ]
+  }
+}

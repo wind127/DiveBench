@@ -1,0 +1,12 @@
+{
+  "owl": {
+    "kind": "chat",
+    "name": "GUI-Owl 1.5 2B",
+    "version": "Q4_K_M-Q8_0",
+    "endpoint": "http://127.0.0.1:17631/v1/chat/completions",
+    "model": "GUI-Owl-1.5-2B-Instruct",
+    "normalized": true,
+    "jsonMode": true,
+    "prices": { "input": 0, "output": 0 }
+  }
+}

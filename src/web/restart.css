@@ -1,0 +1,125 @@
+.change-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.change-tools .control {
+  min-height: 36px;
+}
+.change-tools .change-mode {
+  margin: 0;
+}
+.change-mode {
+  margin: 0 0 18px;
+  max-width: 100%;
+  width: fit-content;
+  padding: 4px;
+  border: 1px solid #dde4f1;
+  background: #e9eef7;
+  color: #495c7b;
+  font-size: 13px;
+}
+.change-mode a {
+  padding: 8px 16px;
+}
+.restart-tools {
+  margin: 0;
+}
+.restart-pair .section-title span,
+.restart-outcomes {
+  font-size: 13px;
+  color: var(--muted);
+}
+.restart-outcomes {
+  padding: 20px 24px;
+}
+.restart-outcomes p {
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+.result-bar,
+.result-key,
+.result-key span {
+  display: flex;
+  align-items: center;
+}
+.result-bar {
+  border-radius: 4px;
+  overflow: hidden;
+  gap: 3px;
+}
+.result-bar i {
+  height: 13px;
+}
+.outcome-0 {
+  background: #058167;
+}
+.outcome-1 {
+  background: #d6455c;
+}
+.outcome-2 {
+  background: #cf850b;
+}
+.outcome-3 {
+  background: repeating-linear-gradient(125deg, #a1afc7 0 3px, #e4e9f3 3px 6px);
+}
+.result-key {
+  flex-wrap: wrap;
+  gap: 8px 21px;
+  margin-top: 12px;
+}
+.result-key span {
+  gap: 6px;
+}
+.result-key b {
+  font: 600 14px var(--number);
+  color: var(--ink);
+}
+.result-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.turn-abort {
+  width: 10px;
+  height: 10px;
+  background: #9a317b;
+  transform: rotate(45deg);
+  border: 1px solid white;
+}
+.turn-clock .turn-abort {
+  top: 17px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  z-index: 1;
+}
+@media (max-width: 960px) {
+  .restart-outcomes {
+    padding: 16px;
+  }
+  .restart-pair .menu-sample dd {
+    font-size: 17px;
+  }
+  .result-key {
+    gap: 8px 14px;
+  }
+}
+@media (max-width: 480px) {
+  .restart-pair .menu-sample dd {
+    font-size: 16px;
+  }
+  .restart-pair .section-title span {
+    font-size: 12px;
+  }
+  .change-mode {
+    font-size: 12px;
+  }
+  .change-mode a {
+    padding: 7px 10px;
+  }
+  .result-key {
+    font-size: 12px;
+  }
+}

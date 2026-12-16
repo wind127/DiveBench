@@ -1,0 +1,8 @@
+{
+  "responses": {
+    "kind": "openai",
+    "name": "OpenAI computer",
+    "version": "gpt-6.2-sol",
+    "model": "gpt-6.2-sol"
+  }
+}

@@ -1,0 +1,660 @@
+{
+  "$id": "https://raw.githubusercontent.com/wind127/DiveBench/main/schemas/evidence.schema.json",
+  "title": "DiveBench v1 evidence",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "protocol": {
+      "type": "string",
+      "const": "divebench/1.0"
+    },
+    "suite": {
+      "type": "string",
+      "enum": [
+        "reference",
+        "realtime",
+        "extended",
+        "json",
+        "stream"
+      ]
+    },
+    "episodes": {
+      "minItems": 1,
+      "maxItems": 5000,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema0"
+      }
+    }
+  },
+  "required": [
+    "protocol",
+    "episodes"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "const": "divebench/1.0"
+        },
+        "agent": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} ._+/@:-]*$"
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[a-zA-Z0-9._+/@:-]+$"
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "vision",
+                "http",
+                "openai",
+                "chat",
+                "stream",
+                "desktop",
+                "human"
+              ]
+            },
+            "view": {
+              "type": "string",
+              "const": "instruction-mask-v1"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        "env": {
+          "type": "object",
+          "properties": {
+            "clock": {
+              "type": "string",
+              "enum": [
+                "virtual",
+                "wall"
+              ]
+            },
+            "surface": {
+              "type": "string",
+              "enum": [
+                "canvas-node",
+                "canvas-browser",
+                "desktop"
+              ]
+            },
+            "delayMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "intervalMs": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 1000
+            },
+            "callLimit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            }
+          },
+          "required": [
+            "clock",
+            "surface",
+            "delayMs",
+            "intervalMs",
+            "callLimit"
+          ],
+          "additionalProperties": false
+        },
+        "settings": {
+          "type": "object",
+          "properties": {
+            "task": {
+              "type": "string",
+              "enum": [
+                "tracking",
+                "drag",
+                "menu",
+                "popup",
+                "sequence",
+                "redirect"
+              ]
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "pace": {
+              "type": "string",
+              "enum": [
+                "standard",
+                "extended"
+              ]
+            }
+          },
+          "required": [
+            "task",
+            "seed",
+            "pace"
+          ],
+          "additionalProperties": false
+        },
+        "events": {
+          "maxItems": 5000,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        "calls": {
+          "maxItems": 1024,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema11"
+          }
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "success": {
+              "type": "boolean"
+            },
+            "reason": {
+              "type": "string",
+              "enum": [
+                "cancelled",
+                "agent_error",
+                "call_limit",
+                "input_limit",
+                "agent_stopped",
+                "lost_focus",
+                "time_limit",
+                "completed"
+              ]
+            },
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "durationMs": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "correct": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "attempts": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "accuracy": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "progress": {
+              "$ref": "#/$defs/__schema16"
+            },
+            "cueCount": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "responseMs": {
+              "maxItems": 5005,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "interruptionCount": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "interruptMs": {
+              "maxItems": 5005,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "stale": {
+              "$ref": "#/$defs/__schema15"
+            },
+            "actionsPerSecond": {
+              "type": "number",
+              "minimum": 0
+            },
+            "cost": {
+              "$ref": "#/$defs/__schema12"
+            }
+          },
+          "required": [
+            "success",
+            "reason",
+            "score",
+            "durationMs",
+            "correct",
+            "attempts",
+            "accuracy",
+            "progress",
+            "cueCount",
+            "responseMs",
+            "interruptionCount",
+            "interruptMs",
+            "stale",
+            "actionsPerSecond",
+            "cost"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "protocol",
+        "agent",
+        "env",
+        "settings",
+        "events",
+        "calls",
+        "metrics"
+      ],
+      "additionalProperties": false
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "input": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/__schema3"
+            },
+            {
+              "$ref": "#/$defs/__schema6"
+            },
+            {
+              "$ref": "#/$defs/__schema7"
+            },
+            {
+              "$ref": "#/$defs/__schema8"
+            },
+            {
+              "$ref": "#/$defs/__schema9"
+            },
+            {
+              "$ref": "#/$defs/__schema10"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "steer"
+                },
+                "team": {
+                  "type": "string",
+                  "enum": [
+                    "Coral",
+                    "Delta",
+                    "Lunar",
+                    "Pine"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "team"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "stop"
+                },
+                "reason": {
+                  "type": "string",
+                  "enum": [
+                    "cancelled",
+                    "agent_error",
+                    "call_limit",
+                    "agent_stopped",
+                    "lost_focus"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "at",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "__schema2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 75000
+    },
+    "__schema3": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "click"
+        },
+        "x": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "y": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "__schema4": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 959
+    },
+    "__schema5": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 539
+    },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "move"
+        },
+        "x": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "y": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "__schema7": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "down"
+        },
+        "x": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "y": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "__schema8": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "up"
+        },
+        "x": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "y": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "type",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "__schema9": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "text"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^[0-9]{1,8}$"
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "__schema10": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "key"
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "Enter",
+            "Backspace",
+            "Escape",
+            "Tab"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "key"
+      ],
+      "additionalProperties": false
+    },
+    "__schema11": {
+      "type": "object",
+      "properties": {
+        "capturedAt": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "returnedAt": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "frames": {
+          "minItems": 1,
+          "maxItems": 3751,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema2"
+          }
+        },
+        "usage": {
+          "$ref": "#/$defs/__schema12"
+        },
+        "actions": {
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema13"
+          }
+        }
+      },
+      "required": [
+        "capturedAt",
+        "returnedAt",
+        "usage",
+        "actions"
+      ],
+      "additionalProperties": false
+    },
+    "__schema12": {
+      "type": "object",
+      "properties": {
+        "inputTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "outputTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000
+        },
+        "usd": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "inputTokens",
+        "outputTokens",
+        "usd"
+      ],
+      "additionalProperties": false
+    },
+    "__schema13": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/__schema3"
+        },
+        {
+          "$ref": "#/$defs/__schema6"
+        },
+        {
+          "$ref": "#/$defs/__schema7"
+        },
+        {
+          "$ref": "#/$defs/__schema8"
+        },
+        {
+          "$ref": "#/$defs/__schema9"
+        },
+        {
+          "$ref": "#/$defs/__schema10"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "drag"
+            },
+            "path": {
+              "minItems": 2,
+              "maxItems": 64,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema14"
+              }
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 80,
+              "maximum": 3000
+            }
+          },
+          "required": [
+            "type",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "wait"
+            },
+            "ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3000
+            }
+          },
+          "required": [
+            "type",
+            "ms"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema14": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "$ref": "#/$defs/__schema4"
+        },
+        "y": {
+          "$ref": "#/$defs/__schema5"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "__schema15": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "__schema16": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$id": "https://raw.githubusercontent.com/wind127/DiveBench/main/schemas/observation.schema.json",
+  "title": "DiveBench v1 observation",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "protocol": {
+      "type": "string",
+      "const": "divebench/1.0"
+    },
+    "session": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "width": {
+      "type": "number",
+      "const": 960
+    },
+    "height": {
+      "type": "number",
+      "const": 540
+    },
+    "elapsedMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 75000
+    },
+    "instruction": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "image": {
+      "type": "string",
+      "maxLength": 3000000,
+      "pattern": "^data:image\\/png;base64,[A-Za-z0-9+/]+=*$"
+    }
+  },
+  "required": [
+    "protocol",
+    "session",
+    "width",
+    "height",
+    "elapsedMs",
+    "instruction",
+    "image"
+  ],
+  "additionalProperties": false
+}

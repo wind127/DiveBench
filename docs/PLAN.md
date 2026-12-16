@@ -10,14 +10,15 @@
 | 4 · Evidence | Retain ordered inputs, decisions, charges, terminal reasons and raw response times. Recompute outcomes from inputs. Reject malformed or incomparable runs. |
 | 5 · Arena | Run head-to-head or by hand. Support live changes, pause and seek in replay, local import/export, per-task analysis, mobile viewing and keyboard controls. |
 | 6 · Experiments | Run paired trials with fixed seeds, inspect failures, test improvements on held-out seeds and publish actual traces, uncertainty and limitations. Separate measured, virtual and desktop runs. |
-| 7 · Release | Check a clean installation, tests, visual snapshots, browser workflows, license, documentation, GitHub source and the public board. Confirm the deployed version against the tested revision. |
+| 7 · First visit | Explain which failures the benchmark catches. Show the same recorded duel on GitHub and the bilingual site. Check seek, paired replay, task previews, clipboard fallback and three-line setup on a fresh clone. |
+| 8 · Release | Check a clean installation, tests, visual snapshots, browser workflows, license, documentation, GitHub source and the public board. Confirm the deployed version against the tested revision and test the offline launcher. |
 
 ## Interface brief
 
-A race should be legible from the first frame. Use a single arena with course selectors and a right-hand timing desk. A shared trajectory is useful for moving targets. Split or switch viewpoints when the two desktops diverge. Avoid a marketing intro or placeholder model rankings.
+A race should be legible from the first frame. Use a single arena with course selectors and a right-hand timing desk. A shared trajectory is useful for moving targets. Split or switch viewpoints when the two desktops diverge. The home page uses an actual pair of trials. A user can seek to any millisecond, open the decision inspector or enter a task directly.
 
 ```text
-DiveBench      Arena    Leaderboard    Replays    Lab    Guide       Language   GitHub
+DiveBench      Arena    Desktop    Leaderboard    Replays    Lab    Guide       Language   GitHub
 Live arena / slogan                                   Seed       Start match
 Moving targets     Drag & drop    ...                             Live switch
 [ instrumented viewport with cursor trails ]  [ agents and comparable times ]

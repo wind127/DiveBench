@@ -1,0 +1,16 @@
+{
+  "first": {
+    "kind": "stream",
+    "name": "First frame",
+    "version": "pixel-240ms",
+    "endpoint": "ws://127.0.0.1:17632/first",
+    "prices": { "input": 0, "output": 0 }
+  },
+  "latest": {
+    "kind": "stream",
+    "name": "Latest frame",
+    "version": "pixel-240ms",
+    "endpoint": "ws://127.0.0.1:17632/latest",
+    "prices": { "input": 0, "output": 0 }
+  }
+}
