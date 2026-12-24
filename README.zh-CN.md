@@ -6,7 +6,16 @@
   <a href="https://wind127.github.io/DiveBench/#/desktop">测自己的 Agent</a> ·
   <a href="https://wind127.github.io/DiveBench/#/leaderboard">公开榜单</a> ·
   <a href="docs/RESULTS.zh-CN.md">评测报告</a> ·
-  <a href="README.md">English</a>
+  <a href="README.md">English</a> ·
+  <strong>简体中文</strong>
+</p>
+
+<p align="center">
+  <a href="https://wind127.github.io/DiveBench/"><img src="https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square" alt="Live Arena"></a>
+  <img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="Local-first">
+  <img src="https://img.shields.io/badge/stack-TypeScript%20%7C%20Node%2022%2B-3265bc?style=flat-square" alt="TypeScript and Node 22+">
+  <a href="https://github.com/wind127/DiveBench/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-3265bc?style=flat-square" alt="Release v0.1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT license"></a>
 </p>
 
 DiveBench 帮助**电脑操控 Agent 开发者、模型评测研究者和选型团队**查清三件事。为什么明明找到了按钮却点偏了？流程卡在了哪一步？用户改口后，Agent 多久才会按新指令操作？

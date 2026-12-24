@@ -6,7 +6,16 @@
   <a href="https://wind127.github.io/DiveBench/#/desktop">Test your agent</a> ·
   <a href="https://wind127.github.io/DiveBench/#/leaderboard">Leaderboard</a> ·
   <a href="docs/RESULTS.md">Report</a> ·
+  <strong>English</strong> ·
   <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://wind127.github.io/DiveBench/"><img src="https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square" alt="Live Arena"></a>
+  <img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="Local-first">
+  <img src="https://img.shields.io/badge/stack-TypeScript%20%7C%20Node%2022%2B-3265bc?style=flat-square" alt="TypeScript and Node 22+">
+  <a href="https://github.com/wind127/DiveBench/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-3265bc?style=flat-square" alt="Release v0.1.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT license"></a>
 </p>
 
 DiveBench helps **agent developers, model researchers and teams choosing a computer-use agent** see why a click missed, where a workflow stalled and how fast an agent reacted when a user changed their mind.
