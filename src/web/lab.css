@@ -45,10 +45,10 @@
   flex-wrap: wrap;
 }
 .series-0 {
-  --series: #214fed;
+  --series: var(--accent);
 }
 .series-1 {
-  --series: #cf5d16;
+  --series: #cc5a14;
 }
 .legend span {
   gap: 9px;
@@ -80,8 +80,9 @@
   margin: 0 42px 0 83px;
   flex: 1;
   min-height: 216px;
-  font: 500 13px var(--number);
-  color: #546481;
+  font: 500 12.5px var(--number);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
 }
 .curve svg {
   position: absolute;
@@ -173,15 +174,17 @@
 }
 .policy {
   margin: 0 22px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line-faint);
 }
 .policy > div {
   gap: 11px;
 }
 .policy strong {
   margin-left: auto;
-  font: 600 24px var(--number);
+  font: 650 24px var(--number);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
   letter-spacing: -0.03em;
 }
 .policy p {

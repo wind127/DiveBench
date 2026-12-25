@@ -67,7 +67,9 @@
   line-height: 1.5;
 }
 .menu-sample dd {
-  font: 600 23px var(--number);
+  font: 640 23px var(--number);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
   letter-spacing: -0.02em;
   margin: 0;
 }
@@ -119,8 +121,9 @@
   color: #087457;
 }
 .menu-difference strong {
-  font: 600 19px var(--number);
-  color: var(--blue);
+  font: 650 19px var(--number);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
 }
 .menu-difference span:last-child {
   margin-left: auto;

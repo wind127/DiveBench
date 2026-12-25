@@ -242,6 +242,14 @@
     height: 46px;
     justify-content: space-between;
     gap: 8px;
+    border-top: 1px solid var(--line-faint);
+  }
+  .head-actions {
+    gap: 6px;
+  }
+  .plain,
+  .gh {
+    padding: 5px 7px;
   }
   .topbar nav a {
     padding: 0 4px;
@@ -508,8 +516,11 @@
   .metric-table th,
   .metric-table td,
   .metric-table th:first-child {
-    padding: 8px 13px;
+    padding: 8px 12px;
     font-size: 13px;
+  }
+  .agent-column {
+    white-space: normal;
   }
   .hint {
     padding-top: 13px;

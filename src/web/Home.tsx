@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import {
   Activity,
   ArrowRight,
@@ -111,6 +111,7 @@ function Duel({ pair }: { pair: Episode[] }) {
           min={0}
           max={end}
           value={at}
+          style={{ '--progress': (100 * at) / Math.max(1, end) + '%' } as CSSProperties}
           aria-label={t('Demo position', '演示进度')}
           aria-valuetext={roundedSeconds(at) + ' s'}
           onChange={(e) => {

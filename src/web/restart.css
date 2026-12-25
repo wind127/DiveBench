@@ -17,13 +17,13 @@
   max-width: 100%;
   width: fit-content;
   padding: 4px;
-  border: 1px solid #dde4f1;
-  background: #e9eef7;
-  color: #495c7b;
+  border: 1px solid rgba(15, 29, 53, 0.07);
+  background: var(--surface-inset);
+  color: var(--muted);
   font-size: 13px;
 }
 .change-mode a {
-  padding: 8px 16px;
+  padding: 7px 15px;
 }
 .restart-tools {
   margin: 0;
@@ -47,12 +47,13 @@
   align-items: center;
 }
 .result-bar {
-  border-radius: 4px;
+  border-radius: 999px;
   overflow: hidden;
-  gap: 3px;
+  gap: 2.5px;
 }
 .result-bar i {
-  height: 13px;
+  height: 10px;
+  border-radius: 2px;
 }
 .outcome-0 {
   background: #058167;

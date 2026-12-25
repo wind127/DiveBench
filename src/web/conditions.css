@@ -32,34 +32,44 @@
 }
 .case-key b {
   color: var(--ink);
-  font: 650 14px var(--number);
+  font: 650 13.5px var(--number);
+  font-variant-numeric: tabular-nums;
 }
 .case-mark {
   display: inline-grid;
   place-items: center;
-  min-width: 21px;
-  height: 21px;
-  font: 650 13px var(--number);
-  border-radius: 5px;
+  min-width: 22px;
+  height: 22px;
+  font: 650 12.5px var(--number);
+  border-radius: 6px;
+  border: 1px solid transparent;
+  transition:
+    box-shadow 0.14s var(--ease),
+    border-color 0.14s var(--ease),
+    transform 0.14s var(--ease);
 }
 .case-mark svg {
   stroke-width: 2.5;
 }
 .case-gain {
-  background: #dbe5ff;
-  color: #1748c7;
+  background: #e2ebff;
+  border-color: #c7d9fe;
+  color: #1644c2;
 }
 .case-loss {
-  background: #ffe7d1;
-  color: #a33c08;
+  background: #ffebd6;
+  border-color: #f6cfa9;
+  color: #9e3a08;
 }
 .case-both {
-  background: #c7f3e2;
-  color: #05704d;
+  background: #d2f5e6;
+  border-color: #a9e5cc;
+  color: #046b4a;
 }
 .case-neither {
-  background: #f1f4fa;
-  color: #6a7b93;
+  background: var(--surface-subtle);
+  border-color: var(--line);
+  color: #62738c;
 }
 .outcome-grid {
   width: 100%;
@@ -97,13 +107,17 @@
   width: 100%;
 }
 .outcome-grid td button:hover .case-mark {
-  box-shadow: inset 0 0 0 1px #738bc3;
+  border-color: #7c96cf;
+  box-shadow: 0 1px 3px rgba(15, 29, 53, 0.08);
 }
 .outcome-grid td button[aria-pressed='true'] .case-mark {
-  box-shadow: inset 0 0 0 2px var(--blue);
+  border-color: var(--accent);
+  box-shadow:
+    inset 0 0 0 1.5px var(--accent),
+    0 2px 6px rgba(31, 77, 224, 0.16);
 }
 .outcome-grid td button:focus-visible {
-  outline: 2px solid #13213a;
+  outline: 2px solid var(--ink);
   outline-offset: 0;
 }
 .outcome-grid th svg {
@@ -136,31 +150,33 @@
   align-items: center;
   gap: 10px;
   font-weight: 600;
-  font-size: 14px;
+  font-size: 13.5px;
   margin-bottom: 12px;
 }
 .rate-bar > div {
-  height: 8px;
-  border-radius: 5px;
-  background: #f0f3f9;
+  height: 7px;
+  border-radius: 999px;
+  background: #e6ecf5;
   overflow: hidden;
 }
 .rate-bar i {
   display: block;
   height: 100%;
-  background: #3865ee;
-  border-radius: 5px;
+  background: var(--accent);
+  border-radius: 999px;
 }
 .rate-bar:nth-of-type(3) i {
-  background: #f48a39;
+  background: #e07628;
 }
 .rate-bar strong {
-  font: 600 15px var(--number);
+  font: 600 14.5px var(--number);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
   text-align: right;
 }
 .rate-bar b,
 .paired-case th b {
-  color: #1748c7;
+  color: var(--accent);
 }
 .rate-bar:nth-of-type(3) b,
 .paired-case th:last-child b {
@@ -171,13 +187,15 @@
   align-items: baseline;
   gap: 4px 14px;
   flex-wrap: wrap;
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
+  border-top: 1px solid var(--line-faint);
+  padding-top: 13px;
   font: 500 13px var(--number);
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
 }
 .paired-estimate p strong {
-  font: 600 21px var(--number);
+  font: 650 22px var(--number);
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 .paired-case table {
