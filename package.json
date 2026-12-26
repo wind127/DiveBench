@@ -1,6 +1,6 @@
 {
   "name": "divebench",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "The arena for real-time computer-use agents.",
   "license": "MIT",
