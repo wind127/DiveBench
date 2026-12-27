@@ -2,7 +2,7 @@ import './web/no-eval'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Home } from './web/Home'
-import { CN, Header, REPO } from './web/ui'
+import { CN, Footer, Header } from './web/ui'
 import { type Board, loadBoard, put, type Race, read } from './web/data'
 import { collection, type Collection } from './core/record'
 import './web/style.css'
@@ -168,24 +168,7 @@ function App() {
           )}
         </Suspense>
       </main>
-      <footer className="wrap">
-        <span>
-          DiveBench <span>v0.1.0</span>
-        </span>
-        <span>
-          {zh
-            ? '独立开源项目，与 OpenAI 无隶属关系。'
-            : 'Independent open-source benchmark. Unaffiliated with OpenAI.'}
-        </span>
-        <span className="actions">
-          <a href="./THIRD_PARTY_NOTICES.txt" target="_blank" rel="noreferrer">
-            {zh ? '第三方许可' : 'Notices'}
-          </a>
-          <a href={REPO + '/blob/main/LICENSE'} target="_blank" rel="noreferrer">
-            MIT
-          </a>
-        </span>
-      </footer>
+      <Footer />
     </CN.Provider>
   )
 }

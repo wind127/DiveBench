@@ -2,6 +2,9 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { CN, Footer } from '../src/web/ui'
 
 const docs = [
   'README.md',
@@ -64,7 +67,12 @@ test('the package, lockfile, citation and site identify the same release', () =>
     read('CITATION.cff'),
     new RegExp('^version: ["\']?' + pkg.version + '["\']?\\s*$', 'm'),
   )
-  assert.ok(read('src/main.tsx').includes('v' + pkg.version))
+  for (const zh of [false, true]) {
+    const footer = renderToStaticMarkup(
+      createElement(CN.Provider, { value: zh }, createElement(Footer)),
+    )
+    assert.equal(footer.match(/DiveBench <span>([^<]+)<\/span>/)?.[1], 'v' + pkg.version)
+  }
   assert.ok(read('index.html').includes(pkg.description))
   assert.ok(read('README.md').includes(pkg.description))
   assert.ok(read('README.zh-CN.md').includes(pkg.description))

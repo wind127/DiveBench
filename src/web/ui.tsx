@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { type Task, TASK_INFO, type AgentInfo, type StopReason } from '../core/spec'
+import pkg from '../../package.json'
 
 export const REPO = 'https://github.com/wind127/DiveBench'
 export const INSTALL = 'git clone ' + REPO + '.git\ncd DiveBench\nnpm start'
@@ -33,6 +34,31 @@ export type Translate = (en: string, zh: string) => string
 export function useText(): Translate {
   const zh = useContext(CN)
   return zh ? (_, cn) => cn : (en) => en
+}
+
+export function Footer() {
+  const t = useText()
+  return (
+    <footer className="wrap">
+      <span>
+        DiveBench <span>v{pkg.version}</span>
+      </span>
+      <span>
+        {t(
+          'Independent open-source benchmark. Unaffiliated with OpenAI.',
+          '独立开源项目，与 OpenAI 无隶属关系。',
+        )}
+      </span>
+      <span className="actions">
+        <a href="./THIRD_PARTY_NOTICES.txt" target="_blank" rel="noreferrer">
+          {t('Notices', '第三方许可')}
+        </a>
+        <a href={REPO + '/blob/main/LICENSE'} target="_blank" rel="noreferrer">
+          MIT
+        </a>
+      </span>
+    </footer>
+  )
 }
 
 export const labels: Record<Task, string> = {

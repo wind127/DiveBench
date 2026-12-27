@@ -3,6 +3,13 @@ import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
 import { TASKS, TASK_INFO } from '../src/core/spec'
 
+test('the home page shows the current package version in its footer', async ({ page }) => {
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+  await page.goto('/')
+  const version = page.locator('footer').getByText('DiveBench v' + pkg.version, { exact: true })
+  await expect(version).toBeVisible()
+})
+
 test('visitors can copy the deploy prompt before task fonts arrive', async ({ page }) => {
   let release!: () => void
   const pending = new Promise<void>((resolve) => {
