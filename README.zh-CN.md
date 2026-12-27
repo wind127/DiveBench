@@ -10,28 +10,18 @@
   <strong>简体中文</strong>
 </p>
 
-<p align="center">
-  <a href="https://wind127.github.io/DiveBench/"><img src="https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square" alt="Live Arena"></a>
-  <img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="Local-first">
-  <img src="https://img.shields.io/badge/stack-TypeScript%20%7C%20Node%2022%2B-3265bc?style=flat-square" alt="TypeScript and Node 22+">
-  <a href="https://github.com/wind127/DiveBench/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-3265bc?style=flat-square" alt="Release v0.1.0"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT license"></a>
-</p>
-
-DiveBench 帮助**电脑操控 Agent 开发者、模型评测研究者和选型团队**查清三件事。为什么明明找到了按钮却点偏了？流程卡在了哪一步？用户改口后，Agent 多久才会按新指令操作？
-
-**两个 Agent 都完成了 36 题中的 30 题。一个点中了 4 个移动目标，另一个点中了 17 个。**
+**智能体还在思考，按钮已经移动。它点中了哪里？** 做电脑操控评测时，用 DiveBench 并排回放决策截图和点击瞬间，查清偏差发生在哪一帧。
 
 [![种子 9638 的 11 秒真实对战回放。六组实验中，按首帧操作的控制器命中 4/30，按最新帧操作的控制器命中 17/30。](docs/assets/duel.gif)](https://wind127.github.io/DiveBench/)
 
-Agent 在思考，屏幕也在变。把决策时看到的截图和点击生效时的画面并排放，就能看清它点的是不是按钮刚才的位置。上面的[实时对照实验](https://wind127.github.io/DiveBench/#/replays/stream?agent=First+frame&with=Latest+frame&task=tracking)中，两套截图策略都等了 240 毫秒。持续接收新画面的一方，命中数是仅看首帧一方的 **4.25 倍**。两边都没有完整通过任何一轮五靶任务。
+**同样面对 30 个移动目标，一边命中 4 个，另一边命中 17 个。** [六组种子的对照实验](https://wind127.github.io/DiveBench/#/replays/stream?agent=First+frame&with=Latest+frame&task=tracking)里，两个控制器都等了 240 毫秒。前者只看首帧，后者持续接收新画面。两边都没能在一轮里打满五个目标。
 
 ## 一句话部署
 
 把这句话复制给能操作终端的 Codex 或其他编程 Agent。
 
 ```text
-在本机用 npm start 部署并打开 https://github.com/wind127/DiveBench
+在本机用 npm start 启动 https://github.com/wind127/DiveBench，确认榜单文件校验通过并给我网址。
 ```
 
 也可以自己运行。准备好 Git 和 Node.js 22.12 或更高版本即可，无需 API 密钥和模型权重。
@@ -43,6 +33,16 @@ npm start
 ```
 
 首次启动自动安装锁定版本的依赖、构建网站并打开浏览器。在终端按 Ctrl+C 停止。[下载离线包](OFFLINE.md) · [部署到 Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fwind127%2FDiveBench) · [安装帮助](docs/SETUP.md#中文)
+
+终端出现 `DiveBench is ready` 和已校验的文件数后，进入「竞技场」试着点中移动目标。
+
+<p align="center">
+  <a href="https://wind127.github.io/DiveBench/"><img src="https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square" alt="Live Arena"></a>
+  <img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="Local-first">
+  <img src="https://img.shields.io/badge/stack-TypeScript%20%7C%20Node%2022%2B-3265bc?style=flat-square" alt="TypeScript and Node 22+">
+  <a href="https://github.com/wind127/DiveBench/releases/tag/v0.1.1"><img src="https://img.shields.io/badge/release-v0.1.1-3265bc?style=flat-square" alt="Release v0.1.1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT license"></a>
+</p>
 
 ## 从一次失误开始
 

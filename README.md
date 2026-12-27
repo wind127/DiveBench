@@ -10,28 +10,18 @@
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
-<p align="center">
-  <a href="https://wind127.github.io/DiveBench/"><img src="https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square" alt="Live Arena"></a>
-  <img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="Local-first">
-  <img src="https://img.shields.io/badge/stack-TypeScript%20%7C%20Node%2022%2B-3265bc?style=flat-square" alt="TypeScript and Node 22+">
-  <a href="https://github.com/wind127/DiveBench/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-3265bc?style=flat-square" alt="Release v0.1.0"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT license"></a>
-</p>
-
-DiveBench helps **agent developers, model researchers and teams choosing a computer-use agent** see why a click missed, where a workflow stalled and how fast an agent reacted when a user changed their mind.
-
-**Both agents finished 30 of 36 tasks. One hit 4 moving targets. The other hit 17.**
+**The button moved while your agent was thinking. Where did it click?** DiveBench lets computer-use researchers replay the frame an agent saw beside the frame it actually clicked.
 
 [![Replay of a measured 11-second duel on seed 9638. Across six seeds, acting on the first frame hit 4 of 30 targets. Acting on the latest hit 17.](docs/assets/duel.gif)](https://wind127.github.io/DiveBench/)
 
-The screen keeps moving while the agent thinks. Replay the screenshot it used beside the screen at input to catch a click where a button used to be. In this [WebSocket experiment](https://wind127.github.io/DiveBench/#/replays/stream?agent=First+frame&with=Latest+frame&task=tracking), two controllers waited the same 240 ms. Reading new frames during that wait led to **4.25× as many hits** across six seeds. Neither finished a full five-target round.
+**4 hits vs. 17 out of 30 moving targets.** In the [six-seed replay](https://wind127.github.io/DiveBench/#/replays/stream?agent=First+frame&with=Latest+frame&task=tracking), both controllers waited 240 ms. One used the first frame and the other kept reading fresh frames. Neither cleared all five targets in a round.
 
 ## Run locally
 
 **Paste one line into Codex** or another coding agent with terminal access.
 
 ```text
-Deploy https://github.com/wind127/DiveBench locally with npm start and open it.
+Start https://github.com/wind127/DiveBench locally with npm start, verify the leaderboard files and return the URL.
 ```
 
 **Or run it yourself** with Git and Node.js 22.12+. No API key or model download needed.
@@ -43,6 +33,16 @@ npm start
 ```
 
 The first launch installs the locked dependencies, builds the site and opens a local browser tab. Stop with Ctrl+C. [Download the offline version](OFFLINE.md) · [Deploy on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fwind127%2FDiveBench) · [Setup help](docs/SETUP.md)
+
+Look for `DiveBench is ready` and the verified file count. Open **Arena** to try a moving target yourself.
+
+<p align="center">
+  <a href="https://wind127.github.io/DiveBench/"><img src="https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square" alt="Live Arena"></a>
+  <img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="Local-first">
+  <img src="https://img.shields.io/badge/stack-TypeScript%20%7C%20Node%2022%2B-3265bc?style=flat-square" alt="TypeScript and Node 22+">
+  <a href="https://github.com/wind127/DiveBench/releases/tag/v0.1.1"><img src="https://img.shields.io/badge/release-v0.1.1-3265bc?style=flat-square" alt="Release v0.1.1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT license"></a>
+</p>
 
 ## Pick a failure to investigate
 
