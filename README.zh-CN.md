@@ -39,7 +39,7 @@ npm start
 <p align="center">
   <a href="https://wind127.github.io/DiveBench/"><img src="https://img.shields.io/badge/live-GitHub%20Pages-2b7a4b?style=flat-square" alt="Live Arena"></a>
   <img src="https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square" alt="Local-first">
-  <img src="https://img.shields.io/badge/stack-TypeScript%20%7C%20Node%2022%2B-3265bc?style=flat-square" alt="TypeScript and Node 22+">
+  <img src="https://img.shields.io/badge/stack-TypeScript%20%7C%20Node.js%2022.12%2B-3265bc?style=flat-square" alt="TypeScript 和 Node.js 22.12+">
   <a href="https://github.com/wind127/DiveBench/releases/tag/v0.1.1"><img src="https://img.shields.io/badge/release-v0.1.1-3265bc?style=flat-square" alt="Release v0.1.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-536579?style=flat-square" alt="MIT license"></a>
 </p>
