@@ -37,7 +37,8 @@ export const basics: Option[] = PILOTS.map((key) => ({
   info: { name: PILOT_NAMES[key], kind: 'vision', version: '1.0.0' },
 }))
 const bridge = document.querySelector<HTMLMetaElement>('meta[name=divebench-bridge]')?.content
-const headers = { 'x-divebench-token': bridge ?? '', 'Content-Type': 'application/json' }
+const headers = new Headers({ 'Content-Type': 'application/json' })
+if (bridge) headers.set('x-divebench-token', bridge)
 export async function agents(): Promise<Option[]> {
   if (!bridge) return basics
   const res = await fetch('/api/agents', { headers })
