@@ -54,7 +54,7 @@ npm start
 | 给更多时间有用吗？ | [跳到第一次误点](https://wind127.github.io/DiveBench/#/replays/extended/sequence-3756-extended-canvas-node-wall-0-80-1024-0?agent=Qwen3-VL+2B&task=sequence&at=3838)。在一轮填表任务里，Qwen3-VL 对着同一处空白误点了 249 次。 |
 | 返回的动作无法执行怎么办？ | [查看同一批 72 题](https://wind127.github.io/DiveBench/#/lab/conditions?mode=decoder&agent=UI-Venus+1.5+2B)。仅要求 JSON 时 UI-Venus 完成 1 题，限定动作格式后完成 22 题。 |
 
-以上[三款 2B 模型](docs/RESULTS.md#three-local-vision-models-under-time-pressure)均在同一块 GPU 上运行。结果受模型量化、提示词、任务节奏和硬件影响。
+以上[三款 2B 模型](docs/RESULTS.zh-CN.md#同一台电脑上的三款-2b-视觉模型)均在同一块 GPU 上运行。结果受模型量化、提示词、任务节奏和硬件影响。
 
 [![DiveBench 实时双人对战，画面显示两条操作轨迹以及双方的命中率、进度和响应时间](docs/assets/arena.png)](https://wind127.github.io/DiveBench/#/arena)
 
@@ -95,10 +95,28 @@ node divebench.mjs report runs/demo.json --csv --out runs/demo.csv
 
 ## 接入自己的 Agent
 
+**先跑一个不需要密钥的 HTTP 示例。** 这个 Python 控制器用 Pillow 在截图中找黄色圆盘，只处理移动目标。如果还没运行过 `npm start`，先在仓库根目录执行 `npm ci`。准备好 Python 环境，打开两个终端，均从仓库根目录开始。
+
+在第一个终端启动[本地控制器](examples/agent.py)，等它显示 `http://127.0.0.1:17630/act`。
+
+```sh
+python -m pip install Pillow
+python examples/agent.py
+```
+
+在第二个终端运行一局，再校验刚保存的回放。
+
+```sh
+node divebench.mjs run --config examples/http.json --agents remote --tasks tracking --seeds 80 --clock wall --delay 0 --out runs/http.json
+node divebench.mjs verify runs/http.json
+```
+
+校验通过后，在第一个终端按 Ctrl+C 停止服务。重复试跑时，给两条命令换同一个新文件名。接入自己的服务时，在[配置文件](examples/http.json)里修改 `remote.endpoint`。
+
 | 场景 | 入口 |
 | --- | --- |
 | 能读图片、使用交互终端的编程 Agent | [运行 `npm run pilot`，逐帧接收任务截图并返回操作](docs/ADAPTERS.md#run-from-a-coding-agents-terminal) |
-| 已有 Python 服务 | [HTTP 截图协议](docs/ADAPTERS.md#http-in-five-minutes) 和[最小示例](examples/agent.py) |
+| 已有 Python 服务 | [HTTP 截图协议（英文）](docs/ADAPTERS.md#http-in-five-minutes) 和[最小示例](examples/agent.py) |
 | 决策过程中要接收新画面 | [WebSocket 协议](docs/ADAPTERS.md#websocket-live-frames) 和[连续观察示例](examples/stream.ts) |
 | 直接操纵浏览器 | [Playwright 控制器](examples/desktop.ts) |
 | 本地视觉模型 | [llama.cpp 版本、模型哈希、启动参数](docs/EXPERIMENTS.md) |

@@ -76,9 +76,9 @@ function App() {
   }, [])
   useEffect(() => {
     document.documentElement.lang = zh ? 'zh-CN' : 'en'
-    const name = document.querySelector('.topbar nav [aria-current="page"]')?.textContent ?? 'Arena'
-    document.title =
-      'DiveBench · ' + (page === 'home' ? 'The arena for real-time computer-use agents.' : name)
+    const homeTitle = zh ? '实时电脑操控智能体竞技场' : 'The arena for real-time computer-use agents.'
+    const name = document.querySelector('.topbar nav [aria-current="page"]')?.textContent
+    document.title = 'DiveBench · ' + (page === 'home' ? homeTitle : (name ?? homeTitle))
   }, [zh, page])
   function toggle() {
     try {

@@ -3,6 +3,19 @@ import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
 import { TASKS, TASK_INFO } from '../src/core/spec'
 
+test('home title follows the selected language across reloads', async ({ page }) => {
+  await page.goto('/')
+  const en = 'DiveBench · The arena for real-time computer-use agents.'
+  const zh = 'DiveBench · 实时电脑操控智能体竞技场'
+  await expect(page).toHaveTitle(en)
+  await page.getByRole('button', { name: '中文' }).click()
+  await expect(page).toHaveTitle(zh)
+  await page.reload()
+  await expect(page).toHaveTitle(zh)
+  await page.getByRole('button', { name: /Switch to English/ }).click()
+  await expect(page).toHaveTitle(en)
+})
+
 test('the home page shows the current package version in its footer', async ({ page }) => {
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
   await page.goto('/')

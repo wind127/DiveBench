@@ -21,8 +21,10 @@
 **Paste one line into Codex** or another coding agent with terminal access.
 
 ```text
-Start https://github.com/wind127/DiveBench locally with npm start, verify the leaderboard files and return the URL.
+Run npm start in https://github.com/wind127/DiveBench and return the verified local URL.
 ```
+
+The startup check verifies the homepage and leaderboard file hashes before printing the local URL.
 
 **Or run it yourself** with Git and Node.js 22.12+. No API key or model download needed.
 

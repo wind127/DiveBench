@@ -25,8 +25,8 @@ export const INSTALL = 'git clone ' + REPO + '.git\ncd DiveBench\nnpm start'
 export function useDeployPrompt() {
   const t = useText()
   return t(
-    'Deploy ' + REPO + ' locally with npm start and open it.',
-    '在本机用 npm start 部署并打开 ' + REPO,
+    'Run npm start in ' + REPO + ' and return the verified local URL.',
+    '在本机用 npm start 启动 ' + REPO + '，确认榜单文件校验通过并给我网址。',
   )
 }
 export const CN = createContext(false)
