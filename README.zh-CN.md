@@ -34,6 +34,8 @@ npm start
 
 首次启动自动安装锁定版本的依赖、构建网站并打开浏览器。在终端按 Ctrl+C 停止。[下载离线包](OFFLINE.md) · [部署到 Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fwind127%2FDiveBench) · [安装帮助](docs/SETUP.md#中文)
 
+如只需检查安装，改用 `npm start -- --check`，程序会校验首页和排行榜文件，随后关闭服务，全程不打开浏览器。需要保留服务并自行打开页面时，运行 `npm start -- --no-open`。
+
 终端出现 `DiveBench is ready` 和已校验的文件数后，进入「竞技场」试着点中移动目标。
 
 <p align="center">

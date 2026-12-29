@@ -36,6 +36,8 @@ npm start
 
 The first launch installs the locked dependencies, builds the site and opens a local browser tab. Stop with Ctrl+C. [Download the offline version](OFFLINE.md) · [Deploy on Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fwind127%2FDiveBench) · [Setup help](docs/SETUP.md)
 
+For a one-time check without opening a browser, run `npm start -- --check` instead. It verifies the homepage and leaderboard files, then shuts down the server. Use `npm start -- --no-open` to keep the server running without opening a tab.
+
 Look for `DiveBench is ready` and the verified file count. Open **Arena** to try a moving target yourself.
 
 <p align="center">

@@ -90,6 +90,7 @@ for (const compact of [false, true])
           ['--import', 'tsx', 'scripts/check-frames.ts', dir],
           { windowsHide: true, encoding: 'utf8', timeout: 20000 },
         )
+        if (check.error) throw check.error
         assert.equal(check.status, 0, check.stderr)
         assert.match(check.stdout, /3 PNGs matched/)
       } finally {
