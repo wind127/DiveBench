@@ -205,9 +205,12 @@ const key = (ep: Episode) => ep.settings.task + '-' + ep.settings.seed
 export function assertComparable(episodes: Episode[], full = false) {
   if (!episodes.length) throw new Error('Empty comparison')
   const first = episodes[0]!
+  const environment = canonical(first.env)
   const byAgent = new Map<string, Episode[]>()
+  const seen = new Map<string, Set<string>>()
+  const cases = new Set<string>()
   for (const ep of episodes) {
-    if (!identical(ep.env, first.env) || ep.settings.pace !== first.settings.pace)
+    if (canonical(ep.env) !== environment || ep.settings.pace !== first.settings.pace)
       throw new Error('Clock, surface, timing and pace must match')
     if (
       ep.events.some(
@@ -221,12 +224,15 @@ export function assertComparable(episodes: Episode[], full = false) {
     const row = byAgent.get(ep.agent.name) ?? []
     if (row.length && !identical(row[0]!.agent, ep.agent))
       throw new Error('One version per agent name')
-    if (row.some((other) => key(ep) === key(other)))
-      throw new Error('Duplicate agent, task and seed')
+    const keys = seen.get(ep.agent.name) ?? new Set<string>()
+    const id = key(ep)
+    if (keys.has(id)) throw new Error('Duplicate agent, task and seed')
+    keys.add(id)
+    seen.set(ep.agent.name, keys)
+    cases.add(id)
     row.push(ep)
     byAgent.set(ep.agent.name, row)
   }
-  const cases = new Set(episodes.map(key))
   const seeds = [...new Set(episodes.map((e) => e.settings.seed))].sort((a, b) => a - b)
   const tasks = new Set(episodes.map((e) => e.settings.task))
   if (full && cases.size !== TASKS.length * seeds.length)
@@ -261,9 +267,14 @@ export function rank(episodes: Episode[], full = false) {
         row.map((r) => r.metrics),
         row.flatMap((r) => r.calls),
       )
-      const seedScores = seeds.map((s) =>
-        mean(row.filter((e) => e.settings.seed === s).map((e) => e.metrics.score)),
-      )
+      // Preserve the input order within each seed when summing fractional scores.
+      const scoresBySeed = new Map<number, number[]>()
+      for (const ep of row) {
+        const scores = scoresBySeed.get(ep.settings.seed) ?? []
+        scores.push(ep.metrics.score)
+        scoresBySeed.set(ep.settings.seed, scores)
+      }
+      const seedScores = seeds.map((seed) => mean(scoresBySeed.get(seed)!))
       const tasks = byTask(row).map((item) => {
         const cases = row
           .filter((ep) => ep.settings.task === item.task)

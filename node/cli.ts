@@ -13,6 +13,7 @@ import {
   VERSION,
 } from '../src/core/spec'
 import {
+  assertComparable,
   collection,
   type Episode,
   identical,
@@ -21,6 +22,7 @@ import {
   rank,
   verify,
 } from '../src/core/record'
+import { attribution } from '../src/core/timing'
 import { Session } from '../src/core/runner'
 import { checkAgentKind, commonSuite, SUITE } from '../src/core/suites'
 import { csvReport } from '../src/core/csv'
@@ -269,18 +271,22 @@ function report() {
     return
   }
   if (command === 'verify') {
-    if (o.full) rank(episodes, true)
+    if (o.full) {
+      assertComparable(episodes, true)
+      for (const ep of episodes) attribution(ep)
+    }
     console.log(
       `Verified ${episodes.length} episodes in ${positionals.length} file(s) · ${VERSION}`,
     )
     return
   }
-  const rows = rank(episodes, !!o.full)
-  if (o.csv && o.json) throw new Error('Choose either --csv or --json')
   let output
   if (o.csv) {
+    assertComparable(episodes, !!o.full)
+    if (o.json) throw new Error('Choose either --csv or --json')
     output = csvReport(episodes, label)
   } else if (o.json || o.out) {
+    const rows = rank(episodes, !!o.full)
     output = JSON.stringify(
       {
         protocol: VERSION,
